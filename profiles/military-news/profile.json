@@ -1,0 +1,26 @@
+{
+  "id": "military-news",
+  "name": "Military News",
+  "display_names": {
+    "zh": "军事新闻"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      },
+      {
+        "id": "background",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      }
+    ]
+  }
+}
