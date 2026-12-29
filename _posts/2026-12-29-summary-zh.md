@@ -6,284 +6,277 @@ lang: "zh"
 ---
 
 {% raw %}
-> 从 46 条内容中筛选出 12 条重要资讯。
+> 从 171 条内容中筛选出 15 条重要资讯。
 
 ---
-
-**科技新闻**
-1. [Ansible Galaxy 官方仓库据报遭重大入侵](#item-tech-news-1) ⭐️ 8.0/10
-2. [OpenSSH 10.7 发布：修复激增，启动密码学调整](#item-tech-news-2) ⭐️ 8.0/10
-3. [40C3 演讲：Starlink 用户终端攻击链研究](#item-tech-news-3) ⭐️ 8.0/10
-4. [中国首部人工智能法草案提请全国人大常委会初次审议](#item-tech-news-4) ⭐️ 8.0/10
-5. [Rust 开源微信客户端 agent-wechat 支持 CLI、API 与 AI 代理](#item-tech-news-5) ⭐️ 7.0/10
-6. [Linux man-pages 因资金不足停止维护](#item-tech-news-6) ⭐️ 7.0/10
-7. [Umber-Finch-check：确认 Claude Desktop 隐藏设备检查是否运行](#item-tech-news-7) ⭐️ 7.0/10
-8. [中国通报针对 AI 开发环境的窃密挖矿木马](#item-tech-news-8) ⭐️ 7.0/10
-9. [Cacti 严重漏洞：特定 nginx 配置下可免登录创建管理员](#item-tech-news-9) ⭐️ 7.0/10
-
-**科技博客**
-1. [vLLM-Omni 为 MAGI-2 提供首日支持](#item-tech-blog-1) ⭐️ 8.0/10
-2. [vime v0.4.0：跨硬件平台的强化学习训练提速](#item-tech-blog-2) ⭐️ 7.0/10
 
 **财经新闻**
-1. [CNBC 发布 2026 年市场六图回顾](#item-finance-news-1) ⭐️ 7.0/10
-
----
-
-## 科技新闻
-
-<a id="item-tech-news-1"></a>
-### [Ansible Galaxy 官方仓库据报遭重大入侵](https://lava.security/blog/ansible-galaxy-compromise) ⭐️ 8.0/10
-
-据报，Ansible Galaxy 官方注册表发生重大入侵，下载过集合（collections）和角色（roles）的用户面临供应链安全风险，并已因此被提示进行完整性检查。目前可见材料只有标题级信息，没有漏洞利用方式、受影响包清单或官方处置说明，也未确认是否存在恶意版本。事件仍处早期披露阶段，维护者需要关注后续公告与核查指引。
-
-hackernews · geerlingguy · 12月28日 17:00 · [社区讨论](https://news.ycombinator.com/item?id=51090466)
-
-**「背景」** Lava 研究团队称，其于 2026 年 12 月 26 日发现攻击者利用零日漏洞入侵了 Ansible Galaxy 的生产基础设施。Ansible Galaxy 是 Ansible 官方内容注册表，用户通过它分发和安装集合与角色，因此生产基础设施被入侵会直接影响下游下载链。
-
-**「影响」** Lava 表示，自 2026 年 12 月 7 日攻击发生以来，直接从 Ansible Galaxy 或通过镜像、缓存下载过集合的组织应校验其完整性，并按其建议处置。
-
-**「社区讨论」** 有评论者认为包管理器仓库是当前最高风险目标，并建议缩小自托管服务的暴露面、改用 VPN；另一名评论者分享了盘点已安装集合和角色的版本、路径、来源与日期的做法，但称原评论已不可见，改在 Ansible 论坛重发。这些是社区经验和判断，不是对本次事件的独立确认。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://lava.security/blog/ansible-galaxy-compromise">Lava Uncovers Breach of Ansible ’s Official Registry | LAVA</a></li>
-
-</ul>
-</details>
-
-**标签**: `#supply chain security`, `#Ansible Galaxy`, `#open source security`, `#package registry`, `#incident response`
-
----
-
-<a id="item-tech-news-2"></a>
-### [OpenSSH 10.7 发布：修复激增，启动密码学调整](https://www.openssh.org/releasenotes.html) ⭐️ 8.0/10
-
-OpenSSH 10.7 已发布。发布说明称，该版本包含“空前数量”的缺陷修复，其中部分具有安全影响；在 10.6 到 10.7 之间的 2.5 个月里，提交的改动超过整个 2025 年。该项目还将此版本描述为对经典密码学信心日益下降的初步回应，尤其针对有限域密码学以及 256 位素数域上的椭圆曲线密码学，并开始在该层放弃压缩。
-
-hackernews · hellcow · 12月28日 13:41 · [社区讨论](https://news.ycombinator.com/item?id=51087429)
-
-**「背景」** 后量子密码学指旨在抵御量子计算机密码分析攻击的算法；这类算法目前被认为可能安全，但尚未得到证明。OpenSSH 10.7 的发布说明同时表示，未来版本将更积极地禁用经典（即非后量子）密钥协商方案；由于一处疏漏，对应的便携版将自身标识为“10.7p2”，而非通常的“10.7p1”。
-
-**「影响」** 运行 SSH 基础设施的组织需要开始核查现有客户端、服务器配置和自动化流程对压缩的依赖，并评估有限域及 256 位素数域椭圆曲线算法的替换路径，以降低迁移时的兼容性风险。
-
-**「社区讨论」** 一名评论者欢迎在 SSH 层放弃压缩，认为压缩本不应属于这一层，并提到其密码学影响；另有评论者询问回归 ECDSA 是否会使 nonce 重用问题再现，以及是否需要 virtio-rng 等不太直观的运行指南。还有人希望存在一个只保留少量现代密码与认证协议、排除向后兼容负担的 OpenSSH 精简子集。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://en.wikipedia.org/wiki/Post-quantum_cryptography">Post - quantum cryptography - Wikipedia</a></li>
-<li><a href="https://www.openssh.org/txt/release-10.7">openssh .org/txt/ release - 10 . 7</a></li>
-
-</ul>
-</details>
-
-**标签**: `#OpenSSH`, `#post-quantum cryptography`, `#security`, `#SSH`, `#release notes`
-
----
-
-<a id="item-tech-news-3"></a>
-### [40C3 演讲：Starlink 用户终端攻击链研究](https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/) ⭐️ 8.0/10
-
-在 40C3（CCC）大会上，一场演讲介绍了针对 Starlink 用户终端的攻击链研究，相关社区讨论则把焦点放在厂商的修复速度上。评论者称 SpaceX 当天修复了问题、支付了 10 万美元赏金，并邀请两名学生前往雷德蒙德，以 PAC、MDWE 和 seccomp 加固其余栈。另有评论指出视频约 34:30 处说明被当天修复的是 TFTP 守护进程，并有人质疑为何先向 SpaceX 而非乌克兰方面披露。
-
-hackernews · ersinesen · 12月28日 13:07 · [社区讨论](https://news.ycombinator.com/item?id=51086990)
-
-**「背景」** 根据该演讲的 40C3 活动页面，研究者称其展示了首个针对 Starlink 用户终端的远程全链利用，只需本地网络访问，无需物理接触目标。Heise 的报道将演讲者列为 Georg Felber 和 Johannes Berndorfer，并同样称这是首个完整的远程利用。
-
-**「社区讨论」** 评论者对 SpaceX 的响应给出正面评价，有人称其当天修复漏洞、支付 10 万美元赏金，并把两名学生请到雷德蒙德，用 PAC、MDWE 和 seccomp 加固其余栈；另一条评论引用视频约 34:30 处，称当天修复的是 TFTP 守护进程。也有评论质疑为何把问题告知 SpaceX 而不是乌克兰方面。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/">A SpaceX Odyssey: Hacking the Starlink User Terminal - 40C3</a></li>
-<li><a href="https://www.heise.de/en/news/40C3-Researchers-demonstrate-root-access-to-Starlink-user-terminal-11572731.html">40C3: Researchers demonstrate root access to Starlink user ...</a></li>
-
-</ul>
-</details>
-
-**标签**: `#security research`, `#Starlink`, `#embedded systems`, `#bug bounty`, `#hardware hacking`
-
----
-
-<a id="item-tech-news-4"></a>
-### [中国首部人工智能法草案提请全国人大常委会初次审议](https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html) ⭐️ 8.0/10
-
-《中华人民共和国人工智能法（草案）》12 月 28 日提请十四届全国人大常委会第二十六次会议初次审议。草案共 6 章 81 条，从人工智能发展、治理和国际合作等方面作出规定，并为各行业应用发展预留制度空间。草案明确统筹发展和安全，要求建立人工智能协调机制，构建覆盖全生命周期的安全风险防治体系，并建立分级分类治理机制和动态适应的监管体系。草案还对不履行安全义务、导致安全风险或严重后果等行为明确了法律责任，但目前仅处于立法程序的初次审议阶段。
-
-telegram · zaihuapd · 12月28日 08:18
-
-**「背景」** 按中国立法程序，法律草案须经全国人大常委会会议初次审议后，通常还要经过再次审议或多次审议、公开征求意见等环节，才能付诸表决；因此，此次提交的文本属于草案，并非已生效的法律。
-
-**「影响」** 由于草案仍需后续审议，各行业应用预留的制度空间将如何落实、分级分类的标准与具体合规义务如何界定，都有待在后续审议和配套规则中明确，相关企业目前只能就全生命周期风险防治和法律责任追究的方向做前瞻性准备，尚无法确定最终适用范围。
-
-**标签**: `#AI regulation`, `#China AI policy`, `#AI governance`, `#legislation`, `#risk management`
-
----
-
-<a id="item-tech-news-5"></a>
-### [Rust 开源微信客户端 agent-wechat 支持 CLI、API 与 AI 代理](https://github.com/thisnick/agent-wechat) ⭐️ 7.0/10
-
-thisnick/agent-wechat 在 GitHub 日趋势榜受到关注：这是一个用 Rust 编写的开源微信客户端替代方案，面向桌面、CLI、HTTP API 和 AI 代理（OpenClaw）提供访问。仓库当前获得 3,814 个 star，单日新增 841 个。现有元数据主要说明项目定位和热度，未提供版本号、功能完成度或独立验证结果。
-
-github · thisnick · 12月29日 02:47
-
-**「背景」** 根据项目文档，Agent WeChat 通过共享的 Rust 后端和协议库，将桌面 UI、CLI/HTTP API 与 OpenClaw 连接到同一套微信客户端能力。其 \`wx serve\` 被描述为直接与微信服务器通信，无需运行微信应用或桌面客户端，并使用微信自身的数据格式，可接续已有的 WeChat for Linux 配置及历史记录。
-
-**「影响」** 对希望接入微信自动化的开发者，该项目提供 CLI、HTTP API 和 21 个 OpenClaw 代理工具，可作为不依赖官方桌面客户端的集成方式。第三方报道同时提示账号风险，而微信服务条款要求用户遵守其使用规则；考虑接入的团队应先核对条款并评估相关账号风险。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://github.com/thisnick/agent-wechat">GitHub - thisnick / agent - wechat : Open source WeChat client ...</a></li>
-<li><a href="https://gitdiagram.com/thisnick/agent-wechat">Agent - wechat architecture diagram ( thisnick / agent - wechat )</a></li>
-<li><a href="https://thisnick.github.io/agent-wechat/">agent - wechat | agent - wechat</a></li>
-<li><a href="https://www.wechat.com/en/service_terms.html">WeChat - Terms of Service</a></li>
-<li><a href="https://explainx.ai/blog/agent-wechat-open-source-wechat-client-cli-http-api-openclaw-agent-plugin-github-trending-december-2026">Agent WeChat: Open-Source WeChat CLI and AI Agent API ...</a></li>
-
-</ul>
-</details>
-
-**标签**: `#open-source`, `#rust`, `#wechat`, `#ai-agents`, `#desktop-client`
-
----
-
-<a id="item-tech-news-6"></a>
-### [Linux man-pages 因资金不足停止维护](https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/) ⭐️ 7.0/10
-
-据 LWN 邮件列表消息，Linux man-pages 项目因资金不足已停止维护；这些手册页是许多 Linux 开发者和系统管理员查阅接口与配置文档的来源。现有材料未说明这是永久终止还是暂缓，也未给出恢复时间或接手方。
-
-hackernews · LawnGnome · 12月28日 20:16 · [社区讨论](https://news.ycombinator.com/item?id=51093501)
-
-**「背景」** Linux man-pages 在 2004 至 2021 年由 Michael Kerrisk 维护，他移交后项目由接任者继续；社区评论者 SEJeff 称，继任者后来也移交了维护工作，并称这是巨大损失。StartupHub.ai 报道，维护者 Alejandro Colomar 已按企业赞助协议维护该项目约两年，他表示由于资金已无法覆盖工作，将“暂时且无限期”停止 man-pages 与 shadow 项目的工作。TechRights 称，Colomar 在圣诞节发文谈及该项目维护，相关讨论随后也获得 LWN 报道。
-
-**「影响」** 维护停止后，依赖 man-pages 查阅接口与配置行为的 Linux 开发者和系统管理员将不能再假定文档会随内核或工具链的新版本更新，需要更多依赖发行版或上游项目文档。
-
-**「社区讨论」** 评论中，wqtz 称有人以“AI 能做这个”回应文档岗位流失，但他认为技术写作是受 AI 冲击最严重的岗位之一，并称其认识的许多从业者已被裁、转行；NordSteve 则分享了用 Claude 编写大型文档的经历，称产出混杂、组织不佳且需要大量人工指导。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://techrights.org/n/2026/12/29/GAFAM_Wants_to_Sell_Slop_Trained_on_Linux_man_pages_Would_Rathe.shtml">GAFAM Wants to Sell Slop (&#x27;Trained&#x27; on Linux man-pages ...</a></li>
-<li><a href="https://www.startuphub.ai/ai-news/technology/2026/man-pages-dies-of-a-funding-model-not-neglect">Man-pages dies of a funding model, not neglect | StartupHub.ai</a></li>
-
-</ul>
-</details>
-
-**标签**: `#Linux`, `#open source`, `#documentation`, `#software maintenance`, `#funding sustainability`
-
----
-
-<a id="item-tech-news-7"></a>
-### [Umber-Finch-check：确认 Claude Desktop 隐藏设备检查是否运行](https://github.com/LayoutXML/Umber-Finch-check) ⭐️ 7.0/10
-
-GitHub 项目 Umber-Finch-check 提供一个检查脚本，让用户确认 Claude Desktop 的隐藏设备检查是否在自己的电脑上运行过。该项目在 Hacker News 引发讨论，焦点集中在遥测、隐私与透明度；但帖文没有给出检查方法、运行结果或独立技术验证。
-
-hackernews · prototo3 · 12月28日 20:36 · [社区讨论](https://news.ycombinator.com/item?id=51093851)
-
-**「背景」** 据 Tom's Hardware 和 The Next Web 报道，这一检查对应 Claude Desktop 中名为 Umber Finch 的加密组件；Anthropic 在该组件被指具有间谍软件性质后已将其停用。报道称该组件可生成 136 个字段的报告，涉及硬件标识、TPM 与 Secure Boot 状态、代理和端口数据，以及键盘和鼠标输入计数。
-
-**「社区讨论」** 评论区对这是否构成不当遥测存在明显分歧：有评论者认为未写入隐私政策可能违法，也有人反问它与其他应用的回传遥测有何不同。另有评论者批评加密可执行文件与 Anthropic 对用户的态度，并认为应直接公开检查步骤和受影响位置，而不是让用户运行下载的脚本。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse">Anthropic disables hidden Claude Desktop device -inspection test...</a></li>
-<li><a href="https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic">Anthropic removes hidden Claude Desktop device check after criticism</a></li>
-
-</ul>
-</details>
-
-**标签**: `#privacy`, `#telemetry`, `#security`, `#Claude Desktop`, `#open-source tool`
-
----
-
-<a id="item-tech-news-8"></a>
-### [中国通报针对 AI 开发环境的窃密挖矿木马](https://www.chinanews.com.cn/gn/2026/12-28/10755870.shtml) ⭐️ 7.0/10
-
-中国国家计算机病毒应急处理中心等机构近日通报，境内发现一款针对 Windows 平台人工智能开发环境的木马，能够伪装成系统服务长期驻留后台，并利用本机 CPU 和 GPU 算力挖矿。该木马通过延时休眠、反调试等手段规避检测，可运行 7 款挖矿程序、挖掘 30 余个币种，并窃取 Claude Code、Cursor IDE、Telegram、Discord 以及 18 款浏览器中保存的登录凭据。现有通报未给出感染规模或样本指标，也尚无独立技术复核，因此目前属于安全机构的风险预警，而非经第三方验证的感染统计。
-
-telegram · zaihuapd · 12月28日 06:00
-
-**「背景」** 国家计算机病毒应急处理中心是承担计算机病毒预警与应急处置的机构，计算机病毒防治技术国家工程实验室也依托国家计算机病毒协同分析平台参与了此次发现。AI 编程助手、即时通信软件和浏览器通常会保存登录令牌或账号凭据，因此针对开发环境的木马会把这类本地存储作为窃取目标。
-
-**「影响」** 对使用 Claude Code、Cursor IDE 或在浏览器中保存登录凭据的 Windows 开发者而言，若开发机被感染，相关账号和 AI 服务凭据可能已经暴露，应优先轮换凭据并检查异常的系统服务、CPU/GPU 占用和挖矿进程。由于通报没有提供感染规模与样本指标，现阶段难以据此判断具体哪些环境已被波及。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://www.guancha.cn/ZhengZhi/2026_12_28_914254.shtml">我 国 境 内 发 现针对AI 开 发 环 境 的 木 马 病 毒</a></li>
-<li><a href="https://www.nodeloc.com/t/124679">[快讯] 我 国 境 内 发 现针对 人 工 智 能 开 发 环 境 的 木 马 病 毒 - NodeLoc</a></li>
-
-</ul>
-</details>
-
-**标签**: `#cybersecurity`, `#malware`, `#AI coding tools`, `#credential theft`, `#cryptojacking`
-
----
-
-<a id="item-tech-news-9"></a>
-### [Cacti 严重漏洞：特定 nginx 配置下可免登录创建管理员](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html) ⭐️ 7.0/10
-
-Cacti 网络监控工具 1.2.0 至 1.2.31 存在一个 CVSS 9.8 的严重漏洞，当 nginx 未先检查请求文件是否存在便把请求交给 PHP-FPM 时，攻击者无需登录即可创建永久管理员账户。该漏洞以 GHSA-qpc4-4j9q-wc9g 跟踪，研究人员已在实验室复现且概念验证代码已公开，但目前尚无修复版本、没有 CVE 编号，也未确认在野攻击。受影响部署需限制访问，并在 nginx 的 PHP 位置添加文件存在检查或设置 cgi.fix\_pathinfo=0，同时审查账户与 SNMP 字符串。
-
-telegram · zaihuapd · 12月28日 13:57
-
-**「背景」** Cacti 通常在 nginx 后由 PHP-FPM 处理请求；问题不在登录流程，而在于 nginx 可能把不指向实际文件的请求也转交给 PHP-FPM。只有省略“先确认文件存在”这一检查的配置才会触发该漏洞，因此影响范围取决于具体部署方式。
-
-**「影响」** 在尚无修复版本的情况下，使用受影响配置的管理员需要把 nginx 配置缓解和访问限制作为当前的直接防护措施，并审计现有管理员账户及 SNMP 字符串，以排查可能已发生的未授权变更。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html">Critical Cacti Flaw Lets Attackers Create Admin Accounts Without...</a></li>
-
-</ul>
-</details>
-
-**标签**: `#Cacti`, `#security vulnerability`, `#nginx`, `#PHP-FPM`, `#open source`
-
----
-
-## 科技博客
-
-<a id="item-tech-blog-1"></a>
-### [vLLM-Omni 为 MAGI-2 提供首日支持](https://vllm.ai/blog/2026-12-29-magi2-day0) ⭐️ 8.0/10
-
-rss · vLLM Blog · 12月29日 00:00
-
-**「背景」** MAGI-2 是 Sand.ai 的 482B 参数扩散 Transformer，可联合生成视频与立体声，其中 463.86B 为路由专家参数；如何在多 GPU 上承载专家、控制显存并加速长序列注意力，是部署的核心难题。
-
-**「方案」** vLLM-Omni 按路由头切分专家：36 个 MoE 层各有 16 个路由头、每头 256 个专家并选 top-8，八路 Ulysses 下每个 worker 负责两个头及其 512 个专家；两次 all-to-all 在专家选择前后交换激活，使每个 token 每方向只传一个 512 维向量。在 8 张 B300 上，FlashInfer BF16 与 NVFP4 的峰值显存为 173.42 和 89.41 GiB，后者降低 48.4%，生成时间分别为 113.36 和 111.58 秒；但每配置只计时一次，作者不认为这 1.78 秒提速可复现，且 RGB 误差从 1.44 升至 7.23。Sol-Attn 对视频块做摘要、保留音频和文本块稠密，在 93,795 token 的算子测试中于两款 RTX GPU 取得 3.31–3.55 倍加速，但相对稠密注意力有明显数值差异。作者还发现更快的注意力会压缩预取窗口：H100 上 6.25% 的预取未及时完成，服务时间仍从 62.16 降至 39.81 秒；B200 把驻留层从 8 增至 22 虽减少 43.6% 权重流量，单步仅快 0.9%，初始拷贝却增加 608.7 ms。B300 端到端优化在 8 卡和 4 卡上分别将中位延迟降低 8.0% 和 19.8%，但布局随卡数改变，不能单独归因于 GPU 数量。
-
-**「启示」** 作者表明，大 MoE 扩散模型可通过专家并行、低精度专家、选择性注意力和分层卸载落地，但显存、保真度、延迟与预取重叠彼此耦合；单次计时和未隔离变量的结果仍需谨慎看待。
-
-**标签**: `#MoE inference`, `#diffusion models`, `#GPU memory optimization`, `#expert parallelism`, `#vLLM-Omni`
-
----
-
-<a id="item-tech-blog-2"></a>
-### [vime v0.4.0：跨硬件平台的强化学习训练提速](https://vllm.ai/blog/2026-12-29-vime-v0-4-0) ⭐️ 7.0/10
-
-rss · vLLM Blog · 12月29日 00:00
-
-**「背景」** 强化学习训练中，rollout 生成与策略更新交替进行；模型和集群扩大后，长序列生成中的权重同步、传输开销，以及训练与推理之间的概率不一致成为瓶颈。vime v0.4.0 针对这些环节改进并扩展硬件支持。
-
-**「方案」** 分布式全异步 rollout 将请求调度、打分和样本过滤分散到多个 Ray 节点，由全局调度器从已完成样本组中组装训练批次；训练与生成重叠时，PipelineRL 暂停解码并保留请求状态与 KV cache，避免长响应在权重更新后重算前缀。作者用 2×16 颗 NPU 和 Qwen3.5-35B-A3B 跑 GRPO（全局批 256、16K 响应上限），单步 rollout 时间从 451.65 s 降至 383.24 s（−15.15%），端到端吞吐从 5,576 提升至 6,648 tokens/s（+19.22%）。权重更新接入 vLLM 原生 Weight Transfer 框架，将协调与张量传输解耦；稀疏增量同步在首次同步后逐位比较权重分片，只发送变化值与索引。在 Qwen3-30B-A3B 上，平均更新载荷从 56.87 GiB 降至 0.38 GiB（含索引，−99.33%），同步时间从 31.63 s 降至 12.58 s（−60.2%），且与完整 checkpoint 输出一致；作者指出当前未启用打包，仍有优化空间。在线投机解码让 DSpark、EAGLE3 草稿模型随策略在线训练，并把新权重直接推送给运行中的 vLLM 引擎；8 卡 Qwen3-30B-A3B、30 轮 GRPO 中，DSpark 将 rollout 与整步分别提速 2.02× 和 1.21×，EAGLE3 为 1.83× 和 1.13×。发布还提供 Weight Checker、Trace Replay、故障恢复，以及原生 Ascend NPU 支持和 ROCm 改进。
-
-**「启示」** 作者的结果表明，把异步 rollout、稀疏增量同步和在线投机解码协同起来，可在保持权重一致性的同时显著缩短训练步；配套的诊断与恢复工具，则决定这些优化能否稳定用于多节点长任务。
-
-**标签**: `#reinforcement learning`, `#vLLM`, `#speculative decoding`, `#weight synchronization`, `#distributed training`
+1. [CNBC 年终回顾：2026 年市场经历 AI 股波动、油价冲击与美联储加息](#item-finance-news-1) ⭐️ 7.0/10
+
+**科技新闻**
+1. [Ansible Galaxy 官方注册表据报遭重大入侵](#item-tech-news-1) ⭐️ 8.0/10
+2. [OpenSSH 10.7 发布：大量缺陷修复并回应经典密码学不确定性](#item-tech-news-2) ⭐️ 8.0/10
+3. [中国首部人工智能法草案进入初审](#item-tech-news-3) ⭐️ 8.0/10
+
+**科技博客**
+1. [MAGI-2 在 vLLM-Omni 的 Day-0 支持与 MoE 优化](#item-tech-blog-1) ⭐️ 8.0/10
+2. [vime v0.4.0：分布式异步 RL 训练与稀疏权重同步](#item-tech-blog-2) ⭐️ 7.0/10
+
+**国际新闻**
+1. [美国对古巴动武引发国内反弹，民主党人质疑合法性并推动限制总统动武权](#item-world-news-1) ⭐️ 9.0/10
+2. [美国对古巴发动军事袭击，多家航司取消航班或避开古巴领空](#item-world-news-2) ⭐️ 9.0/10
+3. [特朗普在海湖庄园就美国对古巴军事打击举行记者会](#item-world-news-3) ⭐️ 8.0/10
+4. [报道称美国对古巴动武后白宫外爆发抗议集会](#item-world-news-4) ⭐️ 7.0/10
+
+**军事新闻**
+1. [美军空袭古巴无人机设施 古巴未实施反击](#item-military-news-1) ⭐️ 9.0/10
+2. [五角大楼设 30 万美元奖金征集喷气动力无人机拦截器](#item-military-news-2) ⭐️ 6.0/10
+
+**民生新闻**
+1. [超 40 亿元罚单揭“幽灵外卖”：平台审核现多重漏洞](#item-society-news-1) ⭐️ 9.0/10
+2. [央视送检两款网红“作业糖” 配料表与实际成分不符](#item-society-news-2) ⭐️ 8.0/10
+3. [31 日起寒潮影响中东部 新疆西藏局地有强降雪](#item-society-news-3) ⭐️ 8.0/10
 
 ---
 
 ## 财经新闻
 
 <a id="item-finance-news-1"></a>
-### [CNBC 发布 2026 年市场六图回顾](https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html) ⭐️ 7.0/10
+### [CNBC 年终回顾：2026 年市场经历 AI 股波动、油价冲击与美联储加息](https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html) ⭐️ 7.0/10
 
-CNBC 在 12 月 28 日发布的 2026 年市场六图回顾中称，美联储在 9 月和 12 月各加息一次，将基准利率区间上调至 4.00%至 4.25%。
+CNBC 年终回顾称，2026 年标普 500 指数从 3 月低点一度涨超 20%，并于 10 月 6 日创下 7,818.93 点收盘纪录，随后在 11 月回调；据 CNBC 分析，从伊朗战争爆发至 12 月 20 日，霍尔木兹海峡航运量骤降近 96%，美联储则两次加息，将基准利率上调至 4.00%-4.25%。
 
 rss · CNBC Finance · 12月28日 17:31
 
-**「背景」** 这是美联储自 2023 年以来首次加息，原因是通胀持续高于其 2%的目标。
+**「背景」** 凯文·沃什于 2026 年 5 月接任美联储主席，而在此轮加息前，美联储已约三年没有加息。
 
-**「影响」** 伊朗战争使霍尔木兹海峡航运量较战前骤降近 96%，美国汽油价格 3 月底升至每加仑 3.98 美元，圣诞前夕虽回落至 3.35 美元，仍比一年前高 50 美分，直接影响家庭出行成本。
+**「影响」** 对美国家庭和企业而言，两次加息意味着更高的浮动利率借贷成本；AAA 数据显示，圣诞前汽油价格仍比一年前高 50 美分。
 
-**标签**: `#AI capex`, `#Federal Reserve`, `#oil shock`, `#S&P 500`, `#bitcoin`
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://qz.com/fed-two-hikes-in-2026-timeline">The Fed under Kevin Warsh raised rates twice in 2026 after cuts</a></li>
+
+</ul>
+</details>
+
+**标签**: `#US economy`, `#Federal Reserve`, `#Oil`, `#AI`, `#Stock market`
+
+---
+
+## 科技新闻
+
+<a id="item-tech-news-1"></a>
+### [Ansible Galaxy 官方注册表据报遭重大入侵](https://lava.security/blog/ansible-galaxy-compromise) ⭐️ 8.0/10
+
+据 Lava 安全博客，Ansible 官方 Galaxy 注册表发生重大入侵，相关分析摘要称，自 12 月 7 日起下载的 collection 和 role 需要进行紧急完整性检查。现有条目没有提供完整技术报告，因此受影响的具体包、攻击者进入方式及修复进度仍不明确。
+
+hackernews · geerlingguy · 12月28日 17:00 · [社区讨论](https://news.ycombinator.com/item?id=51090466)
+
+**「背景」** Lava 研究团队在 12 月 26 日发现攻击者利用零日漏洞入侵 Galaxy 生产环境，并于同日向 Red Hat 产品安全团队报告；Red Hat 已确认，Galaxy 此后一直离线。从 12 月 7 日攻击发生到 12 月 26 日被发现期间，攻击者可能通过可信 collection 分发恶意更新，这解释了为何校验范围覆盖整个期间。
+
+**「影响」** 对使用 Ansible 的团队而言，最直接的后果是把 12 月 7 日以来直接或经镜像、缓存取得的 collection 和 role 视为待验证工件，核对来源与完整性后再继续部署。
+
+**「社区讨论」** 有评论者补充了在 Ansible 论坛交叉发布的排查方法，用于列出已安装 collection 和 role 的版本、路径、来源与时间；另有评论者认为软件包仓库当前风险最高，并表示会考虑把自托管服务限制在 VPN 后访问。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://lava.security/blog/ansible-galaxy-compromise">Lava Uncovers Breach of Ansible’s Official Registry | LAVA</a></li>
+<li><a href="https://securityboulevard.com/2026/12/lava-uncovers-major-breach-of-ansibles-official-registry-raising-software-supply-chain-risks/">Lava Uncovers Major Breach of Ansible’s Official Registry ...</a></li>
+<li><a href="https://hol.org/blog/ansible-galaxy-compromise">Ansible Galaxy compromise on 7 December 2026, collections to ...</a></li>
+
+</ul>
+</details>
+
+**标签**: `#Supply Chain Security`, `#Ansible Galaxy`, `#Open Source Security`, `#Package Registry Compromise`, `#DevOps`
+
+---
+
+<a id="item-tech-news-2"></a>
+### [OpenSSH 10.7 发布：大量缺陷修复并回应经典密码学不确定性](https://www.openssh.org/releasenotes.html) ⭐️ 8.0/10
+
+OpenSSH 10.7 已发布；对运行 SSH 服务的管理员和打包者而言，这一版本包含数量空前的缺陷修复，其中部分具有安全影响，同时也是项目对经典密码学不确定性上升的初步回应。发布说明称，在 10.6 到 10.7 之间的约 2.5 个月里提交的改动，比整个 2025 年还多。其关注点尤其包括有限域密码学以及 256 位素域上的椭圆曲线密码学。
+
+hackernews · hellcow · 12月28日 13:41 · [社区讨论](https://news.ycombinator.com/item?id=51087429)
+
+**「背景」** Phoronix 将此次集中修复放在近期一波 AI 安全缺陷报告的背景下，并称安全工单增加正促使 OpenSSH 至少在短期内更频繁地发布版本。
+
+**「影响」** 打包者和使用可移植版的用户需要注意版本标识异常：由于疏漏，可移植版 OpenSSH 10.7 自报为“10.7p2”而非通常的“10.7p1”；项目已以两个名称发布相同的 tarball，且 V\_10\_7\_P1 与 V\_10\_7\_P2 标签指向同一提交。
+
+**「社区讨论」** 评论者 OneManHorde 乐见 OpenSSH 停止在这一层做压缩，认为这既符合关注点分离，也消除了他曾担心的密码学隐患；yayachiken 则追问重新采用 ECDSA 后 nonce 重用是否再度成为问题，以及虚拟机随机数源等运维指引。throw0101c 分享了 Ubuntu 24.04 上提供 openssh-pq（10.6p2）的早期预览 PPA，rao-v 则询问是否有维护良好、去掉向后兼容的精简 OpenSSH 能力集可供迁移。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.phoronix.com/news/OpenSSH-10.7-Released">OpenSSH 10 . 7 Released , More Frequent Releases ... - Phoronix</a></li>
+<li><a href="https://www.openssh.org/txt/release-10.7">openssh .org/txt/release- 10 . 7</a></li>
+
+</ul>
+</details>
+
+**标签**: `#OpenSSH`, `#security`, `#cryptography`, `#open source`, `#post-quantum`
+
+---
+
+<a id="item-tech-news-3"></a>
+### [中国首部人工智能法草案进入初审](https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html) ⭐️ 8.0/10
+
+12 月 28 日，《中华人民共和国人工智能法（草案）》提请十四届全国人大常委会第二十六次会议初次审议，这是中国首部人工智能法草案。草案共 6 章 81 条，围绕人工智能发展、治理和国际合作作出规定，拟建立覆盖全生命周期的安全风险防治体系、分级分类治理机制和动态适应监管体系，并为各行业应用发展预留制度空间。草案还对不履行安全义务、导致安全风险或严重后果的行为明确了法律责任，但目前仍处初次审议阶段，尚未生效。
+
+telegram · zaihuapd · 12月28日 08:18
+
+**「背景」** 这是中国首部人工智能领域的专门法律草案。“初次审议”意味着草案刚进入全国人大常委会的立法程序，后续仍需经过审议和表决，当前尚不具备法律效力。
+
+**「影响」** 若草案按现有框架通过，中国将形成覆盖人工智能开发与部署的全国性综合法律框架；相关企业需按全生命周期安全风险防治、分级分类治理和动态监管要求调整合规流程，并可能因不履行安全义务导致安全风险或严重后果而承担法律责任。草案目前仅进入初次审议，具体义务和合规安排仍可能调整。
+
+<details><summary>参考链接</summary>
+<ul>
+<li><a href="https://www.globaltimes.cn/page/202612/1377019.shtml">China &#x27;s draft AI Law submitted to NPC Standing Committee for 1st...</a></li>
+<li><a href="https://www.aa.com.tr/en/economy/china-unveils-landmark-draft-law-on-artificial-intelligence/4173228">Anadolu Ajansı: China unveils landmark draft law on artificial...</a></li>
+
+</ul>
+</details>
+
+**标签**: `#AI regulation`, `#China`, `#AI governance`, `#technology policy`, `#legislation`
+
+---
+
+## 科技博客
+
+<a id="item-tech-blog-1"></a>
+### [MAGI-2 在 vLLM-Omni 的 Day-0 支持与 MoE 优化](https://vllm.ai/blog/2026-12-29-magi2-day0) ⭐️ 8.0/10
+
+rss · vLLM Blog · 12月29日 00:00
+
+**「背景」** Sand.ai 的 MAGI-2 是 482B 参数、可联合生成视频和立体声的扩散 Transformer，vLLM-Omni 为其提供 Day-0 支持；其 36 层 MoE 的路由专家若以 BF16 全部常驻，每张 GPU 在 8 卡部署下需 108 GiB，显存、通信与预取成为核心约束。
+
+**「方案」** vLLM-Omni 按路由头切分专家：8 卡 Ulysses 下每卡持有 2 个头及全部 512 个专家，通过两次 all-to-all 在专家选择前发送、归约后返回，使每 token 每个头双向各只传一个 512 维向量。将 FlashInfer 路由专家从 BF16 换成 NVFP4，峰值显存由 173.42 降至 89.41 GiB（-84.01 GiB，-48.4%），耗时仅从 113.36 变为 111.58 秒，但 RGB 误差由 1.44 升至 7.23；MXFP8 为 114.73 GiB、误差 2.37。作者提醒每种配置仅测一次，1.78 秒加速未必可复现。Profiler 还显示：4×B300 流式加载 12 层时每步拷贝 71.61 GiB，99.06% 与计算并行；H100 上 Sol-Attn 虽把 4 秒请求的服务时间从 62.16 降至 39.81 秒，却使 6.25% 预取未及时完成、平均等待 180 ms。B200 常驻层由 8 增至 22 虽减少 43.6% 权重流量，单步却仅快 0.9%，并多出 608.7 ms 初始加载。B300 端到端延迟在 8/4 卡上分别降 8.0%/19.8%，但布局同时变化。
+
+**「启示」** 在超大 MoE 扩散模型中，精度、专家切分与预取/常驻策略必须一起权衡：更快的算子可能暴露通信和加载瓶颈，节省显存或带宽也不自动转化为端到端收益。
+
+**标签**: `#MoE inference`, `#diffusion models`, `#quantization`, `#GPU memory`, `#vLLM`
+
+---
+
+<a id="item-tech-blog-2"></a>
+### [vime v0.4.0：分布式异步 RL 训练与稀疏权重同步](https://vllm.ai/blog/2026-12-29-vime-v0-4-0) ⭐️ 7.0/10
+
+rss · vLLM Blog · 12月29日 00:00
+
+**「背景」** 在大规模强化学习训练中，rollout 调度、策略更新后的权重同步，以及训练器与推理引擎之间的概率不一致，都会随模型和集群规模扩大而成为端到端瓶颈。vime v0.4.0 针对这些环节给出了系统级改进。
+
+**「方案」** 在 rollout 侧，vime 把请求调度、打分和样本过滤分散到 Ray 节点，由全局调度器从各节点完成的样本组组装训练批次；PipelineRL 在权重同步时暂停解码并保留请求状态与 KV cache，避免长响应重复计算前缀。作者在 2×16 NPU（16 Actor + 16 Rollout）、全局批大小 256、16K 响应上限下运行 GRPO，报告 Qwen3.5-35B-A3B 每步 rollout 时间从 451.65 秒降至 383.24 秒（−15.15%），端到端吞吐从 5,576 提升至 6,648 token/s（+19.22%）。权重更新接入 vLLM 原生 Weight Transfer，以 HTTP 协调暂停、恢复和版本管理，由传输引擎搬移张量；稀疏增量同步在首次同步后逐位比较权重分片，只发送变化值及其索引并原地应用。作者称在 Qwen3-30B-A3B 上平均载荷从 56.87 GiB 降至 0.38 GiB（−99.33%），未启用打包时同步时间从 31.63 秒降至 12.58 秒（−60.2%），并与完整 checkpoint 产生相同 token 序列、逐 token 概率和结束原因；但该机制目前仍使用未打包传输。在线投机解码让 DSpark/EAGLE3 草稿模型复用 Actor 算力，在旧 logprob 阶段收集的中间特征上以独立优化器训练，并把权重快照直接发给运行中的 vLLM 引擎；在 Qwen3-30B-A3B、8 GPU、30 轮 GRPO 中，DSpark 把平均 rollout 从 93.1 秒降至 46.0 秒（2.02×），整步从 178.3 秒降至 147.0 秒（1.21×），EAGLE3 分别为 1.83× 和 1.13×。冻结草稿与在线更新草稿的对比显示，后者的平均接受长度优势从 0.11 增至 0.25 个 token，接受率差距从 3.7 增至 8.3 个百分点，作者据此认为在线更新能帮助草稿模型跟上策略演化。可靠性方面，Weight Checker 在首次全量同步前后校验参数 checksum，并先将目标权重清零；Trace Replay 固定记录序列以定位概率分歧；Score Centering 用于缓解训练-rollout 不一致带来的策略梯度漂移，同时加入请求中止与续跑、rollout 引擎重启和检查点回滚。Accelerator 接口则统一了 CUDA、Ascend NPU 与 ROCm 的设备管理和通信，并新增原生 Ascend 支持。
+
+**「启示」** vime v0.4.0 表明，RL 训练效率不仅取决于单点加速，还取决于 rollout 调度、增量权重同步、在线草稿模型与一致性诊断的协同设计；其跨 CUDA、Ascend 和 ROCm 的统一接口也指向更可移植的训练工作流。相关收益与正确性结论目前均来自作者报告的基准测试。
+
+**标签**: `#reinforcement learning`, `#vLLM`, `#speculative decoding`, `#weight synchronization`, `#distributed training`
+
+---
+
+## 国际新闻
+
+<a id="item-world-news-1"></a>
+### [美国对古巴动武引发国内反弹，民主党人质疑合法性并推动限制总统动武权](https://www.chinanews.com.cn/gj/2026/12-29/10756360.shtml) ⭐️ 9.0/10
+
+据中新网 12 月 29 日综合报道，美国对古巴发动军事打击后，美国国内质疑和反对声浪持续升高。多名民主党籍国会议员及地方政治人物质疑特朗普政府动武的合法性和必要性，要求政府公布行动依据，并推动国会采取措施限制总统军事行动权力。报道标题提到有民主党人表示“明年第一件事就是弹劾总统”，但正文未点名具体议员，报道也未提供可独立核实的细节。
+
+rss · 中新网国际 · 12月29日 00:19
+
+**标签**: `#US-Cuba relations`, `#military conflict`, `#impeachment`, `#war powers`, `#US politics`
+
+---
+
+<a id="item-world-news-2"></a>
+### [美国对古巴发动军事袭击，多家航司取消航班或避开古巴领空](https://www.chinanews.com.cn/gj/2026/12-28/10756261.shtml) ⭐️ 9.0/10
+
+据中新网综合路透社和法新社报道，12 月 28 日，包括德国汉莎航空和美国航空在内的多家航空公司取消了飞往古巴的航班，或宣布将避开古巴领空。报道称，当天早些时候，美国对古巴发动军事袭击，导致古巴航空运输受到干扰。报道没有进一步披露袭击的具体细节，也没有说明涉及航班的数量和受影响机场。
+
+rss · 中新网国际 · 12月28日 15:14
+
+**标签**: `#美国古巴冲突`, `#军事袭击`, `#国际航空`, `#航线调整`, `#加勒比局势`
+
+---
+
+<a id="item-world-news-3"></a>
+### [特朗普在海湖庄园就美国对古巴军事打击举行记者会](https://www.chinanews.com.cn/gj/2026/12-28/10756316.shtml) ⭐️ 8.0/10
+
+据央视记者王逢冶报道，当地时间 12 月 28 日，美国总统特朗普在佛罗里达州海湖庄园举行记者会，就美国对古巴发动军事打击一事发表讲话。现有报道未披露此次打击的具体时间、范围与伤亡情况，也未说明美方给出的法律依据，以及古巴或其他方面的回应。特朗普在记者会上的具体表态内容，该报道同样未予展开。
+
+rss · 中新网国际 · 12月28日 14:52
+
+**标签**: `#US-Cuba relations`, `#military strike`, `#Donald Trump`, `#press conference`, `#geopolitics`
+
+---
+
+<a id="item-world-news-4"></a>
+### [报道称美国对古巴动武后白宫外爆发抗议集会](https://www.chinanews.com.cn/gj/2026/12-29/10756427.shtml) ⭐️ 7.0/10
+
+据中新网综合外媒报道，当地时间 12 月 28 日晚间，在美国对古巴发动军事打击的消息传出后，抗议者聚集在白宫外的拉斐特公园，举行集会抗议美国对古巴动武。报道未说明这次军事打击的时间、规模、打击目标或人员伤亡情况，也未交代消息来源的具体身份。该报道还称超半数美国人反对对古巴动武，但未提供民调机构、样本规模或调查方法。上述内容均来自单一报道转述，尚无独立核实的信息。
+
+rss · 中新网国际 · 12月29日 02:27
+
+**标签**: `#US-Cuba relations`, `#military strike`, `#anti-war protests`, `#public opinion`, `#White House`
+
+---
+
+## 军事新闻
+
+<a id="item-military-news-1"></a>
+### [美军空袭古巴无人机设施 古巴未实施反击](https://www.defensenews.com/pentagon/2026/12/28/us-prepared-for-retaliation-by-cuba-that-never-came/) ⭐️ 9.0/10
+
+美国参谋长联席会议主席丹·凯恩 12 月 28 日说，在特朗普总统于美东时间当天凌晨 1 时 25 分下达最终命令后，四架 F-35A 战斗机于 1 时 57 分向古巴哈瓦那的武器设施投下小直径炸弹，击中四座仓库式建筑。凯恩说，美军在行动前已准备保卫关塔那摩基地、必要时撤离美国驻哈瓦那使馆人员，并应对古巴可能的报复；但古巴没有开火，截至当日上午没有后续威胁成为现实，A-10 和 F-15E 仍在上空待命。古巴总统迪亚斯-卡内尔说袭击造成一人受伤，谴责这是非法的“侵略”，并否认古巴拥有用于攻击美国领土的进攻性武器。凯恩还敦促古巴军方不要进一步升级局势。
+
+rss · Defense News · 12月29日 01:11
+
+**「背景」** 此次空袭发生在美国数月威胁和施压之后，其中包括切断对古巴的能源供应；古巴数十年来一直承受美国严厉经济制裁。
+
+**标签**: `#US-Cuba tensions`, `#military strike`, `#Pentagon`, `#Joint Chiefs of Staff`, `#Cuba`
+
+---
+
+<a id="item-military-news-2"></a>
+### [五角大楼设 30 万美元奖金征集喷气动力无人机拦截器](https://www.defensenews.com/industry/techwatch/2026/12/28/pentagon-offers-300k-prize-for-interceptors-to-destroy-jet-powered-drones/) ⭐️ 6.0/10
+
+美国国防创新单位（DIU）发布征询，向能够提供低成本、高速且技术成熟的拦截器方案的企业提供最高 30 万美元奖金，用于 2027 年 4 月的演示验证，截止日期为 1 月 22 日。DIU 要求在中标后两个月内达到每月 100 枚拦截器的初始产能，随后再扩产，目标是拦截飞行速度 500 至 600 公里/小时、高度 600 至 30000 英尺的第三组（Group 3，56 至 1320 磅）喷气动力无人机。该征询设想采用地面机动发射的动能反无人机系统，优先要求具备端到端机器对机器集成、自动接收外部传感器提示并完成交战的能力；最佳方案可能获得原型其他交易合同，最多涵盖 2500 发全备拦截弹。
+
+rss · Defense News · 12月28日 21:02
+
+**「背景」** 报道指出，俄罗斯和伊朗已在实战中使用此类喷气动力无人机，第三组类别包括伊朗制造的“沙赫德”。报道还称，俄罗斯在 10 月向乌克兰发射了 4000 架喷气动力无人机，乌克兰正研发 LITAVR 螺旋桨拦截无人机和机器人炮塔等应对手段。
+
+**标签**: `#counter-UAS`, `#jet-powered drones`, `#Defense Innovation Unit`, `#air defense`, `#defense procurement`
+
+---
+
+## 民生新闻
+
+<a id="item-society-news-1"></a>
+### [超 40 亿元罚单揭“幽灵外卖”：平台审核现多重漏洞](https://www.chinanews.com.cn/sh/2026/12-29/10756351.shtml) ⭐️ 9.0/10
+
+中新网记者调查报道显示，围绕“幽灵外卖”的乱象已累计产生超 40 亿元罚单。报道称，相关商家存在伪造证照的情况，平台实地核查时甚至“查无此店”。调查还发现，平台审核体系存在多重漏洞：审核外包、利益输送使风控防线沦为交易通道，内部人员甚至反向指导商家造假，持续冲击食品安全底线。
+
+rss · 中新网社会 · 12月28日 23:40
+
+**标签**: `#食品安全`, `#幽灵外卖`, `#外卖平台监管`, `#平台审核漏洞`, `#消费者权益`
+
+---
+
+<a id="item-society-news-2"></a>
+### [央视送检两款网红“作业糖” 配料表与实际成分不符](https://www.chinanews.com.cn/sh/2026/12-29/10756385.shtml) ⭐️ 8.0/10
+
+据央视报道，记者网购了两款销量较高的“作业糖”糯米纸零食并送检。第一款产品类型为淀粉制品，其配料表明确写着含有柠檬黄、亮蓝、诱惑红等禁止添加的合成着色剂；第二款产品配料表标注添加天然着色剂，但实际检测出多种合成着色剂，配料标注与实际成分严重不符。报道未提及监管部门对该两款产品的处置情况。
+
+rss · 中新网社会 · 12月29日 01:30
+
+**标签**: `#食品安全`, `#食品添加剂`, `#消费者权益`, `#网红零食`, `#产品检测`
+
+---
+
+<a id="item-society-news-3"></a>
+### [31 日起寒潮影响中东部 新疆西藏局地有强降雪](https://www.chinanews.com.cn/sh/2026/12-29/10756357.shtml) ⭐️ 8.0/10
+
+据中央气象台 12 月 29 日消息，昨日全国大部降水稀少，新疆、西藏、黑龙江、吉林、内蒙古等地出现小到中雪，西藏西部局地大雪。预计 29 日，新疆西南部、西藏西部和南部等地有较强降雪，高海拔山区局地有大暴雪，需防范其对交通、农牧业、生产生活和旅游的影响。31 日起，新一股冷空气将影响我国中东部大部地区；中国天气网称，中东部气温在 12 月 29 日至 30 日持续回升后，后天起将显著降温，需关注对能源供应、人体健康和农业生产的影响。
+
+rss · 中新网社会 · 12月29日 00:29
+
+**标签**: `#天气预报`, `#寒潮`, `#强降雪`, `#中东部`, `#民生影响`
 
 ---
 {% endraw %}
