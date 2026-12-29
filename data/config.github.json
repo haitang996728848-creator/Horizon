@@ -1,15 +1,14 @@
 {
   "ai": {
     "provider": "deepseek",
-    "model": "deepseek-flash",
+    "model": "deepseek-v4-flash",
     "base_url": "https://api.deepseek.com",
     "api_key_env": "DEEPSEEK_API_KEY",
     "temperature": 0.3,
-    "max_tokens": 8192,
+    "max_tokens": 6144,
     "throttle_sec": 1,
     "languages": [
-      "zh",
-      "en"
+      "zh"
     ],
     "analysis_concurrency": 5,
     "enrichment_concurrency": 5
@@ -28,6 +27,18 @@
       },
       "finance-news": {
         "threshold": 7.0,
+        "topic_dedup": true
+      },
+      "world-news": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      },
+      "military-news": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      },
+      "society-news": {
+        "threshold": 6.0,
         "topic_dedup": true
       }
     }
@@ -64,13 +75,13 @@
       {
         "type": "trending",
         "enabled": true,
-        "category": "github-trending",
+        "category": "tech",
         "profile": "tech-news"
       }
     ],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 30,
+      "fetch_top_stories": 15,
       "min_score": 150,
       "profile": "tech-news"
     },
@@ -79,14 +90,14 @@
         "name": "Simon Willison",
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
-        "category": "ai-tools",
+        "category": "tech",
         "profile": "tech-news"
       },
       {
         "name": "vLLM Blog",
         "url": "https://vllm.ai/blog/rss.xml",
         "enabled": true,
-        "category": "llm-inference",
+        "category": "tech",
         "profile": "tech-blog",
         "content_extractor": "trafilatura"
       },
@@ -94,7 +105,7 @@
         "name": "Sean Goedecke",
         "url": "https://www.seangoedecke.com/rss.xml",
         "enabled": true,
-        "category": "software-engineering",
+        "category": "tech",
         "profile": "tech-blog",
         "content_extractor": "trafilatura"
       },
@@ -110,15 +121,57 @@
         "name": "Semianalysis",
         "url": "https://newsletter.semianalysis.com/feed",
         "enabled": true,
-        "category": "semiconductors",
+        "category": "tech",
         "profile": "tech-news"
       },
       {
         "name": "LWN.net",
         "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": false,
-        "category": "linux-kernel",
+        "enabled": true,
+        "category": "tech",
         "profile": "tech-news"
+      },
+      {
+        "name": "中新网财经",
+        "url": "https://www.chinanews.com.cn/rss/finance.xml",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news"
+      },
+      {
+        "name": "中新网国际",
+        "url": "https://www.chinanews.com.cn/rss/world.xml",
+        "enabled": true,
+        "category": "world",
+        "profile": "world-news"
+      },
+      {
+        "name": "联合国新闻中文",
+        "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml",
+        "enabled": true,
+        "category": "world",
+        "profile": "world-news"
+      },
+      {
+        "name": "Defense News",
+        "url": "https://www.defensenews.com/feed/",
+        "enabled": true,
+        "category": "military",
+        "profile": "military-news"
+      },
+      {
+        "name": "中新网社会",
+        "url": "https://www.chinanews.com.cn/rss/society.xml",
+        "enabled": true,
+        "category": "society",
+        "profile": "society-news"
+      },
+      {
+        "name": "中新网滚动",
+        "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+        "enabled": true,
+        "category": "society",
+        "profile": "society-news"
       }
     ],
     "reddit": {
@@ -153,7 +206,10 @@
           "channel": "zaihuapd",
           "enabled": true,
           "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
+          "profile": [
+            "tech-news",
+            "finance-news"
+          ]
         }
       ]
     }
@@ -162,15 +218,55 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 20,
     "profile_order": [
+      "finance-news",
       "tech-news",
       "tech-blog",
-      "finance-news"
+      "world-news",
+      "military-news",
+      "society-news"
     ],
-    "category_groups": {},
+    "category_groups": {
+      "finance": {
+        "name": "财经",
+        "limit": 4,
+        "categories": [
+          "finance"
+        ]
+      },
+      "tech": {
+        "name": "科技",
+        "limit": 6,
+        "categories": [
+          "tech"
+        ]
+      },
+      "military": {
+        "name": "军事",
+        "limit": 3,
+        "categories": [
+          "military"
+        ]
+      },
+      "world": {
+        "name": "国际",
+        "limit": 4,
+        "categories": [
+          "world"
+        ]
+      },
+      "society": {
+        "name": "民生",
+        "limit": 3,
+        "categories": [
+          "society"
+        ]
+      }
+    },
+    "group_by": "category",
     "default_group": "other",
-    "default_group_limit": null
+    "default_group_limit": 3
   },
   "webhook": {
     "enabled": false,
